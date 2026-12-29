@@ -1,0 +1,26 @@
+{% extends "components/base.html" %}
+
+<!-- HEAD -->
+{% block title %}
+    Document
+{% endblock %}
+
+<!-- STYLE TEMPLATE -->
+{% block style_templates %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+<!-- BODY -->
+{% block content %}
+    {% include 'components/header.html' %}
+
+    <p>Halo dunia</p>
+
+    {% include 'components/footer.html' %}
+{% endblock %}
+
+<!-- SCRIPT TEMPLATE -->
+{% block javascript_templates %}
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}
+

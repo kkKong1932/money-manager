@@ -1,0 +1,58 @@
+<header class="head-container" id="header">
+    <div class="homepage-style">
+        <div class="header-top">
+            <div class="logo-container">
+                <img class="logo" src="{{ url_for('static', filename='assets/images/web-logo.jpg') }}" alt="web-logo" border="0">
+            </div>
+
+            {% if action_url %}
+                <form action="{{ action_url }}" method="GET" class="header-search-form" role="search">
+                    <div class="search-bar-box">
+                        <input
+                            class="search-bar-input"
+                            type="text"
+                            name="search_item"
+                            placeholder="Search products or items..."
+                            aria-label="Search items"
+                            value="{{ search_item or old('search_item') }}"
+                        >
+                        <button type="submit" class="search-bar-btn">Find</button>
+                    </div>
+                </form>
+            {% else %}
+
+                
+            {% endif %}
+
+            <div class="other-menu">
+                <div>
+                    <a href="{{ url_for('purchases.view_cart') }}" class="text-decoration-none fg-black">
+                        <h4>Cart</h4>
+                    </a>
+                </div>
+                
+                <button class="btn-solid theme-inverse fs-md" type="button" data-bs-toggle="menu" aria-expanded="false">
+                    Menu
+                </button>
+                <div class="menu">
+                    
+                    {% if user.is_authenticated %}
+                        <a class="menu-item" href="{{ url_for('auth.dashboard') }}">Your Dashboard</a>
+                        <a class="menu-item" href="{{ url_for('auth.logout') }}">Log Out</a>
+                    {% else %}
+                        <a class="menu-item" href="{{ url_for('auth.login') }}"><h4>Login</h4></a>
+                        <a class="menu-item" href="{{ url_for('auth.register') }}"><h4>Register</h4></a>
+                    {% endif %}
+            
+                </div>
+
+                
+                
+            </div>
+        </div>
+
+        <div class="header-bottom">
+            {% include 'components/navbar.html' %}
+        </div>
+    </div>
+</header>
